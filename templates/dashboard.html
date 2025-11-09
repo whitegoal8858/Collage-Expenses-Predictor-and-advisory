@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ stats.student_id }} - Expense Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 15px;
+            height: 100vh;
+            padding: 15px;
+        }
+        
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .right-panel {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        header {
+            background: white;
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        header h1 {
+            color: #1976d2;
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+        
+        header p { color: #666; font-size: 0.95em; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-left: 4px solid #1976d2;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover { transform: translateX(5px); box-shadow: 0 4px 15px rgba(25,118,210,0.2); }
+        
+        .stat-card .icon { font-size: 2em; margin-bottom: 8px; }
+        .stat-card .label { color: #1976d2; font-size: 0.75em; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .stat-card .value { color: #333; font-size: 1.3em; font-weight: bold; }
+        
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #1976d2;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #e3f2fd;
+            padding-bottom: 10px;
+        }
+        
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .chart-card {
+            background: #f8fbff;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e3f2fd;
+        }
+        
+        .chart-card h2 {
+            color: #1976d2;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            text-align: center;
+            padding-bottom: 8px;
+            border-bottom: none;
+        }
+        
+        .chart-card img { width: 100%; border-radius: 6px; }
+        
+        .predictions-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .predictions-card h2 {
+            color: #1976d2;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #e3f2fd;
+            padding-bottom: 10px;
+        }
+        
+        .table-wrapper { max-height: 350px; overflow-y: auto; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.82em; }
+        
+        thead {
+            background: #1976d2;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        th, td { padding: 10px 8px; text-align: left; }
+        td { border-bottom: 1px solid #e3f2fd; }
+        tbody tr:hover { background: #f8fbff; }
+        
+        .accuracy-badge {
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .accuracy-high { background: #c8e6c9; color: #2e7d32; }
+        .accuracy-medium { background: #ffe0b2; color: #f57c00; }
+        .accuracy-low { background: #ffcdd2; color: #c62828; }
+        
+        .recommendations-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .recommendations-card h2 {
+            color: #1976d2;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #e3f2fd;
+            padding-bottom: 10px;
+        }
+        
+        .rec-item {
+            background: #f8fbff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 3px solid #1976d2;
+            transition: all 0.3s;
+        }
+        
+        .rec-item:hover { background: #e3f2fd; transform: translateX(5px); }
+        
+        .rec-item h3 { color: #1976d2; margin-bottom: 6px; font-size: 0.9em; }
+        .rec-item .status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background: #1976d2;
+            color: white;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .rec-item ul { margin-left: 16px; margin-top: 8px; }
+        .rec-item li { margin: 4px 0; color: #555; font-size: 0.82em; line-height: 1.5; }
+        
+        .tip-icon {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #1976d2;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #1976d2; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1565c0; }
+        
+        @media (max-width: 1200px) {
+            .main-container { grid-template-columns: 1fr; }
+            .right-panel { height: auto; position: relative; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .charts-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="left-panel">
+            <header>
+                <h1>🎓 {{ stats.student_id }} Expense Dashboard</h1>
+                <p>{{ stats.total_months }} Months Analysis • 2023-2024</p>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="icon">💰</div>
+                    <div class="label">Avg Monthly</div>
+                    <div class="value">₹{{ "{:,}".format(stats.avg_total|int) }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">🏠</div>
+                    <div class="label">Avg Rent</div>
+                    <div class="value">₹{{ "{:,}".format(stats.avg_rent|int) }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">🍽️</div>
+                    <div class="label">Avg Food</div>
+                    <div class="value">₹{{ "{:,}".format(stats.avg_food|int) }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">🚗</div>
+                    <div class="label">Avg Travel</div>
+                    <div class="value">₹{{ "{:,}".format(stats.avg_travel|int) }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">📚</div>
+                    <div class="label">Avg Tuition</div>
+                    <div class="value">₹{{ "{:,}".format(stats.avg_tuition|int) }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">🎯</div>
+                    <div class="label">Avg Misc</div>
+                    <div class="value">₹{{ "{:,}".format(stats.avg_misc|int) }}</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📈 Expense Visualizations</h2>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h2>🥧 Distribution</h2>
+                        <img src="data:image/png;base64,{{ charts.pie }}" alt="Pie Chart">
+                    </div>
+                    <div class="chart-card">
+                        <h2>📊 Averages</h2>
+                        <img src="data:image/png;base64,{{ charts.bar }}" alt="Bar Chart">
+                    </div>
+                    <div class="chart-card">
+                        <h2>📈 Total Trend</h2>
+                        <img src="data:image/png;base64,{{ charts.trend }}" alt="Trend">
+                    </div>
+                    <div class="chart-card">
+                        <h2>📅 Monthly Pattern</h2>
+                        <img src="data:image/png;base64,{{ charts.monthly }}" alt="Monthly">
+                    </div>
+                </div>
+            </div>
+
+            <div class="predictions-card">
+                <h2>🔮 Predictions ({{ predictions|length }} Months)</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Month</th>
+                                <th>Actual</th>
+                                <th>Predicted</th>
+                                <th>Diff</th>
+                                <th>Accuracy</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pred in predictions %}
+                            <tr>
+                                <td>{{ pred.date }}</td>
+                                <td><strong>{{ pred.month }}</strong></td>
+                                <td>₹{{ "{:,}".format(pred.actual|int) }}</td>
+                                <td>₹{{ "{:,}".format(pred.predicted|int) }}</td>
+                                <td>₹{{ "{:,}".format(pred.difference|int) }}</td>
+                                <td><span class="accuracy-badge {% if pred.accuracy >= 95 %}accuracy-high{% elif pred.accuracy >= 85 %}accuracy-medium{% else %}accuracy-low{% endif %}">{{ "%.1f"|format(pred.accuracy) }}%</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="recommendations-card">
+                <h2>💡 Smart Tips</h2>
+                {% if recommendations %}
+                    {% for rec in recommendations %}
+                    <div class="rec-item">
+                        <h3><span class="tip-icon"></span>{{ rec.category }}</h3>
+                        <span class="status">{{ rec.status }} Priority</span>
+                        <p style="margin: 8px 0; font-size: 0.82em; color: #555;"><strong>Current:</strong> ₹{{ "{:,}".format(rec.current|int) }}/month</p>
+                        <ul>
+                            {% for tip in rec.tips %}
+                            <li>{{ tip }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

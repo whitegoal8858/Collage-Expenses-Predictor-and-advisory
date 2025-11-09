@@ -1,0 +1,41 @@
+
+╔══════════════════════════════════════════════════════════════╗
+║          COLLEGE EXPENSE ANALYSIS REPORT                     ║
+╚══════════════════════════════════════════════════════════════╝
+
+📅 Report Date: 2025-11-09
+📊 Dataset Period: 2023-01-15 to 2024-08-28
+👥 Total Students Analyzed: 100
+📈 Total Records: 100
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 EXPENSE STATISTICS (Average per Student per Month)
+
+🏠 Rent:           ₹  7,798.00  (Min: ₹6,000 | Max: ₹9,500)
+🍽️  Food:           ₹  3,893.50  (Min: ₹3,050 | Max: ₹5,000)
+🚗 Travel:         ₹  1,371.60  (Min: ₹900 | Max: ₹2,050)
+📚 Tuition:        ₹ 13,995.00  (Min: ₹9,000 | Max: ₹20,000)
+🎯 Miscellaneous:  ₹  2,709.00  (Min: ₹1,900 | Max: ₹3,950)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💰 TOTAL:          ₹ 29,774.10  (Min: ₹21,000 | Max: ₹40,200)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 YEAR-WISE TRENDS
+
+Year 2023: Avg Total Expense = ₹29,629.33
+Year 2024: Avg Total Expense = ₹29,991.25
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 KEY INSIGHTS
+
+• Highest expense month: October
+• Lowest expense month: November
+• Most expensive category: Tuition (47.0%)
+• Most variable expense: Rent
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Report generated successfully!
